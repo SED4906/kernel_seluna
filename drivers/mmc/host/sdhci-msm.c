@@ -5380,19 +5380,20 @@ static int sdhci_msm_probe(struct platform_device *pdev)
 
 	pm_runtime_mark_last_busy(&pdev->dev);
 	pm_runtime_put_autosuspend(&pdev->dev);
-
+#if 0
 	if (msm_host->mmc->card && mmc_card_sdio(msm_host->mmc->card))
 		register_trace_android_vh_mmc_sdio_pm_flag_set(sdhci_msm_set_sdio_pm_flag, NULL);
-
+#endif
 	if (of_get_property(pdev->dev.of_node, "qcom,wifi-control-func", NULL)) {
 		dev_dbg(&pdev->dev, "qcom,wifi-control-func found\n");
 		wifi_mmc_host = msm_host->mmc;
 	}
-
+#if 0
 	if (host->mmc->caps & MMC_CAP_NONREMOVABLE) {
 		register_trace_android_rvh_mmc_cache_card_properties(mmc_cache_card, NULL);
 		register_trace_android_rvh_partial_init(partial_init, NULL);
 	}
+#endif
 	return 0;
 
 pm_runtime_disable:
