@@ -17,7 +17,8 @@
 
 	#address-cells = <2>;
 	#size-cells = <2>;
-	memory { device_type = "memory"; reg = <0 0 0 0>; };
+/*  memory { device_type = "memory"; reg = <0 0 0 0>; }; */
+    memory { device_type = "memory"; reg = <0 0x10000000 0 0x70000000>; };
 
 	aliases {
 		mmc0 = &sdhc_1; /*SDC1 eMMC slot*/
